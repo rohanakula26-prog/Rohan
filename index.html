@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WellTrack — Habit & Wellness Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="root" class="app" data-theme="light">
+
+    <header>
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <h1>WellTrack</h1>
+          <p class="lead">Track daily habits. See progress at a glance.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="toggle">
+          <label for="darkToggle">Dark</label>
+          <input id="darkToggle" type="checkbox" />
+        </div>
+        <button id="exportBtn" class="btn">Export JSON</button>
+        <button id="importBtn" class="btn">Import JSON</button>
+        <button id="clearBtn" class="btn">Clear All</button>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="panel">
+          <form id="addForm" class="add-form" onsubmit="return false;">
+            <input id="habitName" placeholder="Habit or activity" required />
+            <input id="habitTime" class="small" type="time" />
+            <select id="habitFreq" class="small">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+            <button id="addBtn" class="btn primary">Add</button>
+            <textarea id="habitNote" placeholder="Notes (optional)" rows="1"></textarea>
+          </form>
+
+          <div class="header-row">
+            <strong>Habits</strong>
+            <small id="summaryText">0 habits</small>
+          </div>
+
+          <div class="habits-list" id="habitsList"></div>
+          <div id="emptyState" class="empty">No habits yet. Add your first habit.</div>
+        </div>
+
+        <div class="panel spacing">
+          <strong>Quick actions</strong>
+          <div class="quick">
+            <button id="markAllBtn" class="btn">Mark all done</button>
+            <button id="undoAllBtn" class="btn">Undo marks</button>
+          </div>
+          <label><input id="enableReminders" type="checkbox"> Enable reminders</label>
+        </div>
+      </section>
+
+      <aside class="stats">
+        <div class="panel">
+          <strong>Progress (last 7 days)</strong>
+          <canvas id="progressChart"></canvas>
+        </div>
+
+        <div class="panel">
+          <strong>Recent activity</strong>
+          <div id="recentList" class="list-compact"></div>
+        </div>
+
+        <div class="panel">
+          <strong>Theme & Data</strong>
+          <button id="downloadReport" class="btn">Download weekly report</button>
+          <small>Data stored locally in your browser.</small>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built for tracking daily wellness. Works offline.
+    </footer>
+
+    <!-- EDIT MODAL -->
+    <div id="modal" class="modal-backdrop">
+      <div class="modal">
+        <h3>Edit habit</h3>
+        <input id="editName">
+        <input id="editTime" type="time">
+        <textarea id="editNote" rows="3"></textarea>
+        <div class="modal-actions">
+          <button id="editCancel" class="btn">Cancel</button>
+          <button id="editSave" class="btn primary">Save</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

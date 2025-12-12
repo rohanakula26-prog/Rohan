@@ -1,0 +1,115 @@
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --success: #10b981;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.6);
+  --radius: 12px;
+}
+
+[data-theme="dark"]{
+  --bg: #0b1220;
+  --card: #071029;
+  --muted: #9aa7b3;
+  --accent: #60a5fa;
+  --success: #34d399;
+  --danger: #fb7185;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  margin:0;
+  font-family:Inter, sans-serif;
+  color:var(--muted);
+  background:var(--bg);
+}
+
+.app{max-width:1100px;margin:28px auto;padding:20px}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;background:var(--accent);border-radius:10px;display:flex;justify-content:center;align-items:center;color:white;font-weight:700}
+
+.controls{display:flex;gap:8px}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid #ddd;background:var(--card);cursor:pointer}
+.primary{background:var(--accent);color:white;border:none}
+
+main{
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:18px;
+  margin-top:18px;
+}
+
+.panel{
+  background:var(--card);
+  padding:16px;
+  border-radius:var(--radius);
+}
+
+.add-form{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.add-form input,
+.add-form select,
+.add-form textarea{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  min-width:150px;
+}
+
+.small{width:130px}
+
+.habits-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.habit{
+  display:flex;
+  gap:12px;
+  padding:10px;
+  border-radius:10px;
+  background:var(--glass);
+}
+.info{flex:1}
+.completed{text-decoration:line-through;opacity:0.6}
+.actions{display:flex;gap:6px}
+
+.empty{text-align:center;color:var(--muted);padding:20px}
+
+.stats{display:flex;flex-direction:column;gap:12px}
+
+canvas{
+  width:100%;
+  height:230px;
+}
+
+.list-compact{
+  max-height:220px;
+  overflow:auto;
+}
+
+footer{text-align:center;margin-top:20px;color:var(--muted)}
+
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.modal{background:var(--card);padding:16px;border-radius:12px;min-width:320px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+
+.show{display:flex}
